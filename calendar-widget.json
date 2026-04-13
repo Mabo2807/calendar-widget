@@ -1,0 +1,107 @@
+{
+  "id": "com.custom.calendarwidget",
+  "version": "1.0.0",
+  "name": "Calendar Widget",
+  "description": "Ereignis-Kalender mit Jahres-Heatmap, Monats-, Wochen- und Tagesansicht",
+  "newInstancePrefix": "CalendarWidget",
+  "vendor": "",
+  "license": "internal use",
+  "main": "src/calendar-widget.js",
+  "builder": "src/calendar-builder.js",
+  "styling": "src/calendar-styling.js",
+  "icon": "icon.png",
+  "properties": {
+    "currentView": {
+      "type": "string",
+      "description": "Aktive Ansicht: year | month | week | day",
+      "default": "month"
+    },
+    "currentDate": {
+      "type": "string",
+      "description": "Angezeigter Zeitraum als ISO-Datum (YYYY-MM-DD)",
+      "default": ""
+    },
+    "colorScheme": {
+      "type": "object",
+      "description": "Kategorie-Farben als { \"Kategorie\": \"#hex\" }",
+      "default": {}
+    },
+    "showWeekends": {
+      "type": "boolean",
+      "description": "Wochenenden anzeigen",
+      "default": true
+    },
+    "firstDayOfWeek": {
+      "type": "integer",
+      "description": "Erster Wochentag: 0 = Sonntag, 1 = Montag",
+      "default": 1
+    }
+  },
+  "methods": {
+    "setView": {
+      "description": "Ansicht wechseln",
+      "parameters": [
+        {
+          "name": "view",
+          "type": "string",
+          "description": "year | month | week | day"
+        }
+      ]
+    },
+    "navigateTo": {
+      "description": "Zu einem Datum springen",
+      "parameters": [
+        {
+          "name": "isoDate",
+          "type": "string",
+          "description": "ISO-Datum-String YYYY-MM-DD"
+        }
+      ]
+    },
+    "refresh": {
+      "description": "Daten neu laden und Widget neu rendern"
+    }
+  },
+  "events": {
+    "onDateClick": {
+      "description": "Wird gefeuert wenn ein Tag angeklickt wird. Payload: { date, events[] }"
+    },
+    "onEventClick": {
+      "description": "Wird gefeuert wenn ein einzelnes Event angeklickt wird. Payload: { event }"
+    }
+  },
+  "dataBindings": {
+    "eventData": {
+      "feeds": [
+        {
+          "id": "dateColumn",
+          "description": "Datum-Dimension (YYYY-MM-DD)",
+          "type": "dimension",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "titleColumn",
+          "description": "Titel/Name des Events",
+          "type": "dimension",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "categoryColumn",
+          "description": "Kategorie für Farbzuordnung (optional)",
+          "type": "dimension",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "timeColumn",
+          "description": "Uhrzeit als HH:MM (optional, für Timeline-Ansichten)",
+          "type": "dimension",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    }
+  }
+}
