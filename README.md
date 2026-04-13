@@ -23,7 +23,7 @@ Ein Custom Widget für SAP Analytics Cloud (SAC) das Ereignisse aus einem SAC-Da
 ### Schritt 2: Code hochladen
 
 ```bash
-git remote add origin https://github.com/DEIN-USERNAME/calendar-widget.git
+git remote add origin https://github.com/Mabo2807/calendar-widget.git
 git push -u origin master
 ```
 
@@ -35,7 +35,7 @@ git push -u origin master
 4. Branch: `master` (oder `main`), Ordner: `/ (root)`
 5. **Save** klicken
 6. Nach 1–2 Minuten ist das Widget erreichbar unter:
-   `https://DEIN-USERNAME.github.io/calendar-widget/`
+   `https://Mabo2807.github.io/calendar-widget/`
 
 ### Schritt 4: Widget in SAC hochladen
 
@@ -44,7 +44,7 @@ git push -u origin master
 3. **+** (Neues Widget hinzufügen)
 4. Widget-URL eingeben:
    ```
-   https://DEIN-USERNAME.github.io/calendar-widget/calendar-widget.json
+   https://Mabo2807.github.io/calendar-widget/calendar-widget.json
    ```
 5. Widget laden → es erscheint in der Widget-Palette
 
