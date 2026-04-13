@@ -102,6 +102,21 @@
         assert('7 Wochentag-Header',   shadow.querySelectorAll('.cal-month-dh').length === 7);
         assert('Mindestens 1 Tag-Zelle vorhanden', shadow.querySelectorAll('.cal-day').length > 0);
       }, 100);
+
+      // Jahresansicht-Test: Prüfe ob ECharts-Container gerendert wird
+      document.querySelector('[onclick="setView(\'year\')"]');
+      // Manuell testen: Nach Klick auf "Jahresansicht" Button soll ECharts laden
+      // Automatischer Test: Container muss im Shadow DOM vorhanden sein wenn view=year
+      setTimeout(() => {
+        const w = document.getElementById('widget');
+        w.setView('year');
+        setTimeout(() => {
+          const container = w.shadowRoot.getElementById('cal-echarts-container');
+          assert('ECharts-Container vorhanden (Jahresansicht)', !!container);
+          // Zurück zu Monatsansicht
+          w.setView('month');
+        }, 200);
+      }, 300);
     });
   </script>
 </body>
